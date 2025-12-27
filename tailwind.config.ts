@@ -13,6 +13,10 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -57,6 +61,23 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        // Status Colors
+        status: {
+          new: "hsl(var(--status-new))",
+          "new-bg": "hsl(var(--status-new-bg))",
+          progress: "hsl(var(--status-progress))",
+          "progress-bg": "hsl(var(--status-progress-bg))",
+          repaired: "hsl(var(--status-repaired))",
+          "repaired-bg": "hsl(var(--status-repaired-bg))",
+          scrap: "hsl(var(--status-scrap))",
+          "scrap-bg": "hsl(var(--status-scrap-bg))",
+        },
+        // Category Colors
+        category: {
+          machine: "hsl(var(--category-machine))",
+          it: "hsl(var(--category-it))",
+          vehicle: "hsl(var(--category-vehicle))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -65,25 +86,26 @@ export default {
       },
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        "pulse-glow": {
+          "0%, 100%": { 
+            boxShadow: "0 0 20px -5px hsla(217, 91%, 60%, 0.3)" 
           },
-          to: {
-            height: "0",
+          "50%": { 
+            boxShadow: "0 0 30px -5px hsla(217, 91%, 60%, 0.5)" 
           },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "pulse-glow": "pulse-glow 2s ease-in-out infinite",
       },
     },
   },
